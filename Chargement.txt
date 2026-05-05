@@ -1,0 +1,1 @@
+Le main lance la fonction charger magasin qui lance la fonction charger CD depuis chargeurMagasin qui lance la fonction qui extrait une piste de CD depuis chargeur CD, qui fait de meme pour ajouterpiste et qui fait ces 2 action encore une fois. Une fois tout ça fait on ajoute un cd magasins au magasin.
