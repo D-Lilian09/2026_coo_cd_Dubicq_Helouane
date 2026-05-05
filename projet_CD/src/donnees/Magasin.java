@@ -56,7 +56,7 @@ public class Magasin {
 	}
 	
 	/**
-	 * permet d'acceder à un CD
+	 * permet d'acceder ï¿½ un CD
 	 * 
 	 * @return le cd a l'indice i ou null si indice est non valide
 	 */
@@ -69,5 +69,41 @@ public class Magasin {
 	}
 
 	// TODO  ajouter une methode de tri
+
+	public void trierSelection() {
+		List<CD> listeTrier = new ArrayList<>();
+		while (!this.listeCds.isEmpty()) {
+			int indiceMin = trouverIndiceMinimum(this.listeCds);
+			CD cdMin = this.listeCds.remove(indiceMin);
+			listeTrier.add(cdMin);
+		}
+		this.listeCds = listeTrier;
+	}
+
+	private int trouverIndiceMinimum(List<CD> liste) {
+		int indiceMin = 0;
+		for (int i = 1; i < liste.size(); i++) {
+			if (liste.get(i).compareTo(liste.get(indiceMin)) < 0) {
+				indiceMin = i;
+			}
+		}
+		return indiceMin;
+	}
+
+
+	public void trierArtiste() {
+		List<CD> listeTrier = new ArrayList<>();
+
+		while (!this.listeCds.isEmpty()) {
+			int indiceMin = 0;
+			for (int i = 1; i < this.listeCds.size(); i++) {
+				if (this.listeCds.get(i).comparerArtiste(this.listeCds.get(indiceMin)) < 0) {
+					indiceMin = i;
+				}
+			}
+			listeTrier.add(this.listeCds.remove(indiceMin));
+		}
+		this.listeCds = listeTrier;
+	}
 
 }

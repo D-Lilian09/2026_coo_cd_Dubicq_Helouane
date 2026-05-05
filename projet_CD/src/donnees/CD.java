@@ -97,5 +97,11 @@ public class CD {
 		return (resultat);
 	}
 
-	// TODO 
+	public int compareTo(CD autre) {
+		return this.nomCD.compareToIgnoreCase(autre.getNomCD());
+	}
+
+	public int comparerArtiste(CD autre) {
+		return this.nomArtiste.compareToIgnoreCase(autre.nomArtiste);
+	}
 }

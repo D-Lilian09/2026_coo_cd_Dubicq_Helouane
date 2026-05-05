@@ -1,0 +1,1 @@
+Pour chaque algo de tri il fau faire toute une fonction de a à z alors que on pourrait simplement faire une interface séparant l'algo de tri et le parametre par lequel on veut trier ce qui permetterai de raccourcir énormément notre code et le rendre plus lisible.
