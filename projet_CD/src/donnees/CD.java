@@ -16,7 +16,7 @@ import java.util.List;
  * Cette classe est utilisee par le magasin qui rassemble une liste de CDs.
  * 
  */
-public class CD {
+public class CD implements ComparateurCd {
 
 	/**
 	 * constante pour definir comment afficher une separation entre les elements
@@ -103,5 +103,17 @@ public class CD {
 
 	public int comparerArtiste(CD autre) {
 		return this.nomArtiste.compareToIgnoreCase(autre.nomArtiste);
+	}
+
+	public String getNomArtiste() {
+		return nomArtiste;
+	}
+
+	public String getNomCD() {
+		return nomCD;
+	}
+
+	public int getNbPistes() {
+		return this.pistes.size();
 	}
 }

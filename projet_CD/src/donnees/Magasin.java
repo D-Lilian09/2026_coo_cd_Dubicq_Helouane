@@ -1,109 +1,94 @@
 package donnees;
 
 import java.util.ArrayList;
+import java.util.List;
 
 /**
- * La classe Magasin represente un magasin qui vend des CDs.</p>
- * 
- * cette classe est caracterisee par un ensemble de CDs correspondant aux CDS
- * vendus dans ce magasin.
- * 
+ * La classe Magasin represente un magasin qui vend des CDs.
+ * Cette classe est caracterisee par un ensemble de CDs.
  */
 public class Magasin {
 
 	/**
 	 * la liste des CDs disponibles en magasin
 	 */
-	private ArrayList<CD> listeCds;
+	private List<CD> listeCds;
 
 	/**
 	 * construit un magasin par defaut qui ne contient pas de CD
 	 */
 	public Magasin() {
-		listeCds = new ArrayList<CD>();
+		this.listeCds = new ArrayList<>();
 	}
 
 	/**
 	 * ajoute un cd au magasin
-	 * 
-	 * @param cdAAjouter
-	 *            le cd a ajouter
+	 * @param cdAAjouter le cd a ajouter
 	 */
 	public void ajouteCd(CD cdAAjouter) {
-		listeCds.add(cdAAjouter);
-	}
-
-	@Override
-	/**
-	 * affiche le contenu du magasin
-	 */
-	public String toString() {
-		String chaineResultat = "";
-		//parcours des Cds
-		for (int i = 0; i < listeCds.size(); i++) {
-			chaineResultat += listeCds.get(i);
-		}
-		chaineResultat += "nb Cds: " + listeCds.size();
-		return (chaineResultat);
-
+		this.listeCds.add(cdAAjouter);
 	}
 
 	/**
 	 * @return le nombre de Cds du magasin
 	 */
 	public int getNombreCds() {
-		return listeCds.size();
+		return this.listeCds.size();
 	}
-	
+
 	/**
-	 * permet d'acceder � un CD
-	 * 
-	 * @return le cd a l'indice i ou null si indice est non valide
+	 * permet d'acceder à un CD par son indice
+	 * @param i l'indice du CD
+	 * @return le cd a l'indice i ou null si l'indice est non valide
 	 */
-	public CD getCd(int i)
-	{
-		CD res=null;
-		if ((i>=0)&&(i<this.listeCds.size()))
-			res=this.listeCds.get(i);
-		return(res);
-	}
-
-	// TODO  ajouter une methode de tri
-
-	public void trierSelection() {
-		List<CD> listeTrier = new ArrayList<>();
-		while (!this.listeCds.isEmpty()) {
-			int indiceMin = trouverIndiceMinimum(this.listeCds);
-			CD cdMin = this.listeCds.remove(indiceMin);
-			listeTrier.add(cdMin);
+	public CD getCd(int i) {
+		if (i >= 0 && i < this.listeCds.size()) {
+			return this.listeCds.get(i);
 		}
-		this.listeCds = listeTrier;
+		return null;
 	}
 
-	private int trouverIndiceMinimum(List<CD> liste) {
-		int indiceMin = 0;
-		for (int i = 1; i < liste.size(); i++) {
-			if (liste.get(i).compareTo(liste.get(indiceMin)) < 0) {
-				indiceMin = i;
-			}
-		}
-		return indiceMin;
-	}
-
-
-	public void trierArtiste() {
-		List<CD> listeTrier = new ArrayList<>();
+	/**
+	 * Tri générique utilisant le patron Strategy.
+	 * Cette méthode utilise un comparateur pour définir l'ordre de tri.
+	 * @param cmp La stratégie de comparaison à utiliser [cite: 246, 247]
+	 */
+	public void trier(ComparateurCd cmp) {
+		List<CD> listeTrie = new ArrayList<>();
 
 		while (!this.listeCds.isEmpty()) {
 			int indiceMin = 0;
 			for (int i = 1; i < this.listeCds.size(); i++) {
-				if (this.listeCds.get(i).comparerArtiste(this.listeCds.get(indiceMin)) < 0) {
+				// Utilisation de la méthode etreAvant de l'interface [cite: 232, 247]
+				if (cmp.etreAvant(this.listeCds.get(i), this.listeCds.get(indiceMin))) {
 					indiceMin = i;
 				}
 			}
-			listeTrier.add(this.listeCds.remove(indiceMin));
+			// On déplace l'élément identifié comme "le plus petit" selon le comparateur
+			listeTrie.add(this.listeCds.remove(indiceMin));
 		}
-		this.listeCds = listeTrier;
+
+		this.listeCds = (ArrayList<CD>) listeTrie;
 	}
 
+	public String toString() {
+		StringBuilder sb = new StringBuilder();
+		for (CD cd : listeCds) {
+			sb.append(cd.toString()).append("\n");
+		}
+		sb.append("nb Cds: ").append(listeCds.size());
+		return sb.toString();
+	}
+
+	public List<CD> chercher(Selecteur s) {
+		List<CD> resultat = new ArrayList<>();
+		for (int i = 0; i < this.listeCds.size(); i++) {
+			CD courant = this.listeCds.get(i);
+			// Si le sélecteur dit "vrai", on garde le CD
+			if (s.garderCd(courant)) { [cite: 312]
+				resultat.add(courant);
+			}
+		}
+		return resultat;
+	}
 }
